@@ -19,12 +19,14 @@ button{border:1px solid var(--line);background:var(--btn);color:var(--fg);border
 #pad{display:none;position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:7;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(2,52px);gap:6px}
 #pad button{padding:0;font-size:20px;border-radius:12px;touch-action:none} #pad button.lk{font-size:13px;color:var(--mut)} #ui .lkb{touch-action:none;min-width:38px}
 #tgl{position:fixed;right:max(16px,env(safe-area-inset-right,0px));top:calc(14px + env(safe-area-inset-top,0px));display:flex;gap:6px;z-index:8} #tgl button{background:var(--panel);font-size:12px;padding:6px 11px}
-body.noui #ui{display:none} body.nohd #hd{display:none} body.walking #walkhint{top:calc(54px + env(safe-area-inset-top,0px))}
+body.noui #ui{display:none} body.nohd #hd{display:none}
+#ui .min,#hd .min{position:sticky;top:0;align-self:flex-start;padding:4px 10px;font-size:12px;color:var(--mut)} #hd .min{position:absolute;top:8px;right:8px} #hd{padding-right:44px}
+body.uimin #ui>.grp{display:none} body.uimin #ui{padding:6px;overflow:visible} body.hdmin #hd p,body.hdmin #hd details{display:none} body.hdmin #hd b{font-size:15px} body.walking #walkhint{top:calc(54px + env(safe-area-inset-top,0px))}
 body.walking #walkhint{display:block} body.walking #pad{display:grid} body.walking #ui{max-height:20vh}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <div id="load">Ładowanie modelu 3D…</div>
-<div id="hd"><b>Parter – strefa dzienna (krok 1)</b><p>Salon z TV we wnęce, jadalnia, kuchnia z wyspą, schody, spiżarnia z drugą kuchnią, hol i gabinet. Ściany i otwory z DWG. Przeciągnij, żeby obracać, kółkiem przybliżaj.</p>
+<div id="hd"><button class="min" data-min="hdmin" aria-expanded="true" title="Zwiń opis">▾</button><b>Parter – strefa dzienna (krok 1)</b><p>Salon z TV we wnęce, jadalnia, kuchnia z wyspą, schody, spiżarnia z drugą kuchnią, hol i gabinet. Ściany i otwory z DWG. Przeciągnij, żeby obracać, kółkiem przybliżaj.</p>
 <details><summary>Co jest w modelu</summary><ul>
 <li><b>Okna wg oferty Yawal:</b> jadalnia – poz. 4 HS 2700×2400, kuchnia – poz. 5 HS 2400×2400. <span class="w">W DWG otwór jadalni ma ok. 325 cm – okno osadzone w osi.</span></li>
 <li><b>Kuchnia jak na wizualizacji:</b> dębowe słupki po bokach, pośrodku blat, czarna kuchnia, biały okap. Kremowa zabudowa lodówki przechodzi w ukryte drzwi do spiżarni.</li>
@@ -41,16 +43,18 @@ body.walking #walkhint{display:block} body.walking #pad{display:grid} body.walki
 <li><b>Instalacje wg DXF (głośniki, rekuperacja, oświetlenie):</b> 5 głośników sufitowych Ø25 (2 w kuchni, 2 w siłowni, 1 w łazience na piętrze), 19 anemostatów rekuperacji Ø20 (nawiew i wywiew) i punkty świetlne Ø10 w miejscach wypustów z projektu. W pokojach (gabinet, sypialnie) zamiast punktów jest żyrandol na środku. Salon bez zmian, żyrandol w jadalni i lampy nad wyspą zostają. Kinkiety przy lustrach w łazienkach i latarenki na elewacji w miejscach wypustów ściennych.</li>
 <li><b>Piętro (wg rzutu piętra z DWG, bez aranżacji):</b> ściany, drzwi 80–90×200, okna od podłogi 240 cm z balustradami francuskimi, poziom +3,24, sufit ok. 2,60 m. Schody poprawione wg DWG: bieg 13 + spocznik + bieg 5 stopni do holu piętra. Hol na piętrze to antresola nad salonem z czarną balustradą. Na końcu korytarza drzwi na taras na piętrze (wg DWG ok. 3,9 × 4,9 m), który jest zadaszeniem tarasu przy jadalni. Taras oparty na dwóch filarach wg DWG (słup 25×25 w obudowie ok. 40×40).</li>
 <li><b>Ciemna bryła salonu wg elewacji DWG:</b> od ogrodu tylko wokół przeszklenia, od boku pas ok. 3,35 m przy narożniku; listwy: ramy, pas w linii stropu, opaska i gzyms. Okna piętra w białych pasach tynku (od pasa międzykondygnacyjnego 3,06–3,30 do fryzu) z opaskami; pod dachem fryz, listwy schodkowe i kroksztyny. Nad wejściem mini balkon 43 cm z balustradą na szerokość portalu. Taras na piętrze na dwóch filarach, czoło z gzymsem.</li>
-<li><b>Elewacje wg DWG A-9:</b> parter tynk biały RAL 9010, piętro jasny klinkier, bryła salonu ciemna RAL 7022, dach czterospadowy ciemny, taras bez podcienia. <span class="w">Wnętrza piętra jeszcze niemodelowane.</span></li>
+<li><b>Elewacje wg DWG A-9:</b> parter tynk biały RAL 9010, piętro jasny klinkier, bryła salonu ciemna RAL 7022, dach czterospadowy ciemny, taras bez podcienia. </li>
+<li><b>Sypialnia 1 na piętrze (narożnik płd.-zach., ok. 4,7 × 3,9 m) – aranżacja pokoju dziecięcego wg zdjęć:</b> łóżko 140 z tapicerowanym zagłówkiem przy ścianie z drzwiami, pościel w kratkę i malinowa narzuta, ławka w nogach, stolik nocny z lampką, nad łóżkiem 4 obrazki marynistyczne (muszla, żaglówka, latarnia, mewa) i listwy ścienne. Na ścianie wsch. biała zabudowa do sufitu: drzwi lustrzane, otwarta biblioteczka w dębie z kolorowymi książkami, podświetlona LED witryna na kolekcję klocków (zamek, sowa na kufrze, kamieniczki), szafa przy drzwiach. Przy oknie płd. białe biurko z szufladami i regał-kratownica na boazerii, krzesło tapicerowane; po drugiej stronie okna fotel w pokrowcu z falbaną z zieloną poduszką, zwrócony do pokoju, i stolik plecionkowy. Zasłony lniane na mosiężnych drążkach i rolety rzymskie w obu oknach, dywan w drobne kwiaty, lampa wisząca – bęben o falistym obrysie.</li>
 </ul></details></div>
 <div id="tgl"><button data-hide="nohd" aria-pressed="false">Ukryj opis</button><button data-hide="noui" aria-pressed="false">Ukryj panel</button></div>
 <div id="walkhint"><b style="color:var(--fg)">Spacer</b> – strzałki ↑↓ idą, ←→ obracają, A/D krok w bok, Shift szybciej. Przeciągnij myszą albo użyj ▲▼ (PageUp/PageDown, R/F), żeby spojrzeć w górę i w dół bez ruszania się. Esc kończy. „Przez drzwi: tak” pozwala przechodzić przez zamknięte drzwi. Po schodach wchodzi się zwyczajnie, idąc do przodu.</div>
 <div id="pad"><button data-lk="LookU" class="lk" aria-label="Patrz w górę" title="Patrz w górę">▲</button><button data-k="ArrowUp" aria-label="Do przodu">↑</button><button data-lk="LookD" class="lk" aria-label="Patrz w dół" title="Patrz w dół">▼</button><button data-k="ArrowLeft" aria-label="Obrót w lewo">←</button><button data-k="ArrowDown" aria-label="Do tyłu">↓</button><button data-k="ArrowRight" aria-label="Obrót w prawo">→</button></div>
 <div id="ui">
+<button class="min" data-min="uimin" aria-expanded="true" title="Zwiń panel z widokami i opcjami, żeby nie zasłaniał modelu">▾ Zwiń</button>
 <div class="grp"><span class="lab">Parter</span><button data-v="parter">Rzut parteru</button><button data-up="1" aria-pressed="false" title="Ukrywa piętro, dach i stropy w każdym widoku">Ukryj piętro</button><button data-v="jadalnia" class="on">Jadalnia</button><button data-v="kuchnia">Kuchnia</button><button data-v="wyspa">Wyspa</button><button data-v="schody">Schody</button><button data-v="podschodami">Pod schodami</button><button data-v="spizarnia">Spiżarnia</button><button data-v="hol">Hol</button><button data-v="hol2">Hol od wejścia</button><button data-v="garderoba">Garderoba</button><button data-v="silownia">Siłownia</button><button data-v="garaz">Garaż</button><button data-v="techniczne">Techniczne</button><button data-v="kotlownia">Kotłownia</button><button data-v="gabinet">Gabinet</button><button data-v="wc">WC</button><button data-v="salon">Salon</button></div>
 <div class="grp"><span class="lab">Spacer</span><button data-w="wejscie">Od wejścia</button><button data-w="salon">Z salonu</button><button data-w="pietro">Na piętrze</button><button data-w="stop">Zakończ</button><button data-wd="1" class="on" aria-pressed="true">Przez drzwi: tak</button></div>
 <div class="grp"><span class="lab">Obrót w miejscu</span><button class="lkb" data-lk="LookL" aria-label="Obróć w lewo" title="Obróć w lewo (←)">◀</button><button class="lkb" data-lk="LookU" aria-label="Spójrz w górę" title="Spójrz w górę (↑)">▲</button><button class="lkb" data-lk="LookD" aria-label="Spójrz w dół" title="Spójrz w dół (↓)">▼</button><button class="lkb" data-lk="LookR" aria-label="Obróć w prawo" title="Obróć w prawo (→)">▶</button><button data-lip="0" aria-pressed="false" title="Przeciąganie myszą lub palcem obraca widok wokół kamery, a nie wokół punktu">Mysz: obrót w miejscu</button></div>
-<div class="grp"><span class="lab">Piętro</span><button data-v="gora">Rzut piętra</button><button data-v="pralnia">Pralnia</button><button data-v="p_hol">Hol</button><button data-v="p_schody">Schody</button><button data-v="p_sypg">Sypialnia główna</button><button data-v="p_lazg">Łazienka główna</button><button data-v="p_gard">Garderoba</button><button data-v="p_syp1">Sypialnia 1</button><button data-v="p_lazs">Łazienka</button><button data-v="p_syp2">Sypialnia 2</button></div>
+<div class="grp"><span class="lab">Piętro</span><button data-v="gora">Rzut piętra</button><button data-v="pralnia">Pralnia</button><button data-v="p_hol">Hol</button><button data-v="p_schody">Schody</button><button data-v="p_sypg">Sypialnia główna</button><button data-v="p_lazg">Łazienka główna</button><button data-v="p_gard">Garderoba</button><button data-v="p_syp1">Sypialnia 1 – łóżko</button><button data-v="p_syp1b">Sypialnia 1 – biurko</button><button data-v="p_lazs">Łazienka</button><button data-v="p_syp2">Sypialnia 2</button></div>
 <div class="grp"><span class="lab">Na zewnątrz</span><button data-v="ogrod">Od ogrodu</button><button data-v="front">Wejście</button><button data-v="bok">Od garażu</button><button data-v="dom">Z góry</button><button data-v="dzialka">Cała działka</button><button data-v="trawnik">Z trawnika</button><button data-v="podjazd">Podjazd</button></div>
 <div class="grp"><span class="lab">Schody</span><button data-st="A" class="on">Wg DWG</button><button data-st="B">Łuk +30 cm</button><button data-st="B50">Łuk +50 cm</button><button data-st="B70">Łuk +70 cm</button><button data-st="R">Zaokrąglone stopnie</button><button data-vol="0" aria-pressed="false">Poręcz zawijana: nie</button></div>
 <div class="grp"><span class="lab">Ogród</span><button data-og="1" class="on">Koncepcja I</button><button data-og="2">Koncepcja II</button><button data-og="3">Propozycja Claude</button><button data-og="0">Bez ogrodu</button></div>
@@ -65,6 +69,8 @@ body.walking #walkhint{display:block} body.walking #pad{display:grid} body.walki
 <script>window.__ready=()=>{document.getElementById('load').remove();
 const grp=(sel,fn)=>document.querySelectorAll(sel).forEach(b=>b.onclick=()=>{fn(b);document.querySelectorAll(sel).forEach(x=>x.classList.toggle('on',x===b));});
 grp('[data-v]',b=>{const v=b.dataset.v;window.__ceil(v!=='dom'&&v!=='gora'&&v!=='parter'&&!window.__noUpper);window.__go(v);});
+const minSet=(c,on)=>{document.body.classList.toggle(c,on);document.querySelectorAll('[data-min="'+c+'"]').forEach(b=>{b.setAttribute('aria-expanded',!on);b.textContent=c==='uimin'?(on?'▴ Widoki i opcje':'▾ Zwiń'):(on?'▸':'▾');});try{localStorage.setItem('min_'+c,on?'1':'0');}catch(e){}};
+document.querySelectorAll('[data-min]').forEach(b=>{const c=b.dataset.min;let s=null;try{s=localStorage.getItem('min_'+c);}catch(e){}if(s==='1')minSet(c,true);b.onclick=()=>{minSet(c,!document.body.classList.contains(c));b.blur();};});
 document.querySelectorAll('[data-hide]').forEach(b=>b.onclick=()=>{const c=b.dataset.hide,on=!document.body.classList.contains(c);document.body.classList.toggle(c,on);b.setAttribute('aria-pressed',on);b.classList.toggle('on',on);b.textContent=(on?'Pokaż ':'Ukryj ')+(c==='noui'?'panel':'opis');b.blur();});
 grp('[data-gm]',b=>window.__gmull(b.dataset.gm==='1'));
 grp('[data-cars]',b=>window.__cars(b.dataset.cars==='1'));
@@ -3004,10 +3010,162 @@ function upFurniture() {
     o.box(ca - 19, ca + 19, -54, 0, 32, 46, mat.porcelain, { r: .09 }); o.box(ca - 18, ca + 18, -52, 0, 46, 49, mat.porcelain, { r: .04 }); };
   const towel = (x0, x1, y0, y1, h) => { B(x0, x1, y0, y1, h, h + 2, mat.brass); if (y1 - y0 < x1 - x0) B(x0 + 3, x1 - 3, y0 - .8, y1 + .8, h - 48, h + 1, mat.linen); else B(x0 - .8, x1 + .8, y0 + 3, y1 - 3, h - 48, h + 1, mat.linen); };
 
-  // ===== SYPIALNIA 1 (płd.-zach.) =====
-  bed([-373, -166, 117, 277], 'E');
-  wardrobe([-226, -166, 2, 117], 'W', mebW, 2); wardrobe([-226, -166, 277, 392], 'W', mebW, 2); wardrobe([-636, -416, 332, 392], 'S', mebW, 4);
-  desk([-636, -443, 2, 62], 'N', [-540, 102], 0); rugAt(-440, -190, 80, 314);
+  // ===== SYPIALNIA 1 (płd.-zach., narożnik ok. 4,7 × 3,9 m) – pokój dziecięcy wg zdjęć aranżacji =====
+  // łóżko z tapicerowanym zagłówkiem przy ścianie z drzwiami, nad nim 4 obrazki marynistyczne w listwach; zabudowa do sufitu na ścianie wsch.
+  // z otwartą biblioteczką i podświetloną witryną na kolekcję klocków; przy oknie płd. biurko z regałem-kratownicą, fotel ze stolikiem; zasłony i rolety rzymskie
+  {
+    const X0 = -639.2, X1 = -165.1, Y0 = -0.9, Y1 = 393.3;
+    const wht = M({ color: '#f7f3ec', roughness: .5 }), oakN = M({ map: T.oak, color: '#efd6ae', roughness: .55 });
+    const uph = M({ map: T.boucle, color: '#ece2d0', roughness: 1 }), duvC = M({ map: T.linen, color: '#f4eee3', roughness: 1 });
+    const berry = M({ map: T.linen, color: '#a8445f', roughness: .95 }), sage = M({ map: T.linen, color: '#9fae7c', roughness: 1 });
+    const drape = M({ map: T.linen, color: '#d8c6b0', roughness: 1, side: THREE.DoubleSide }), shadeF = M({ map: T.linen, color: '#e6d8c6', roughness: 1 });
+    if (!T.ging) { T.ging = cv(256, 256, (g, w, h) => { g.fillStyle = '#f3ece0'; g.fillRect(0, 0, w, h); const s = 32; g.fillStyle = 'rgba(176,146,112,.45)';
+      for (let i = 0; i < w; i += 2 * s) { g.fillRect(i, 0, s, h); g.fillRect(0, i, w, s); } }); T.ging.wrapS = T.ging.wrapT = THREE.RepeatWrapping; T.ging.repeat.set(2, 2); }
+    const ging = M({ map: T.ging, roughness: 1 });
+    if (!T.kidRug) T.kidRug = cv(1024, 768, (g, w, h) => { noiseFill(g, w, h, '#efe6d6', .08, 30000, 2);
+      g.strokeStyle = '#cbb79a'; g.lineWidth = 10; g.strokeRect(36, 36, w - 72, h - 72); g.lineWidth = 3; g.strokeRect(58, 58, w - 116, h - 116);
+      for (let i = 0; i < 900; i++) { const x = 70 + rnd() * (w - 140), y = 70 + rnd() * (h - 140), r = 5 + rnd() * 7, c = pick(['#d9c3a5', '#c9b08e', '#b9c3a0', '#e3cfb5', '#d7b9a6']);
+        g.fillStyle = c; for (let k = 0; k < 5; k++) { const a = k * 1.2566 + rnd(); g.beginPath(); g.ellipse(x + Math.cos(a) * r, y + Math.sin(a) * r, r * .7, r * .38, a, 0, 7); g.fill(); }
+        g.fillStyle = '#f6efe3'; g.beginPath(); g.arc(x, y, r * .35, 0, 7); g.fill(); } });
+    if (!T.bead) { T.bead = cv(256, 256, (g, w, h) => { g.fillStyle = '#f5f0e7'; g.fillRect(0, 0, w, h); for (let x = 0; x < w; x += 32) { g.fillStyle = 'rgba(150,135,110,.35)'; g.fillRect(x, 0, 2, h); g.fillStyle = 'rgba(255,255,255,.7)'; g.fillRect(x + 2, 0, 2, h); } }); T.bead.wrapS = T.bead.wrapT = THREE.RepeatWrapping; }
+    const bead = M({ map: T.bead, roughness: .6 });
+    const knob = (x, y, h) => sph(x, y, h, 1.6, mat.brass);
+    // --- ściana z drzwiami (płn.): listwy ścienne, łóżko, stolik nocny, obrazki ---
+    frameRect(-632, -436, Y1 - 1.6, 14, 250, 2.4, 1.6, wht); frameRect(-318, -222, Y1 - 1.6, 16, 248, 2.4, 1.6, wht);
+    { // zagłówek: łagodny łuk z ramionami, tapicerowany
+      const x0 = -621, x1 = -471, W = (x1 - x0) / 100, S = new THREE.Shape();
+      S.moveTo(0, 0); S.lineTo(0, .98); S.quadraticCurveTo(0, 1.08, .1, 1.1); S.quadraticCurveTo(W / 2, 1.34, W - .1, 1.1); S.quadraticCurveTo(W, 1.08, W, .98); S.lineTo(W, 0); S.lineTo(0, 0);
+      const g = new THREE.ExtrudeGeometry(S, { depth: .07, bevelEnabled: true, bevelSize: .015, bevelThickness: .015, bevelSegments: 3, curveSegments: 24 });
+      const me = new THREE.Mesh(g, uph); me.rotation.y = Math.PI; me.position.set(-x0 / 100, 0, (Y1 - 2) / 100); me.castShadow = me.receiveShadow = true; CUR.add(me); }
+    { const o = ORB([-617, -475, 193, Y1 - 10], 'N'), W = o.A, L = o.D;
+      o.box(2, W - 2, 2, L, 0, 30, uph, { r: .04 }); o.box(1, W - 1, 3, L - 1, 30, 50, mat.pp, { r: .05 });
+      o.box(-2, W + 2, 40, L + 2, 34, 54, duvC, { r: .04 }); o.box(-3.5, W + 3.5, L - 100, L - 6, 33, 56.5, berry, { r: .03 });
+      o.box(6, W / 2 - 3, 2, 18, 50, 96, mat.pp, { r: .07 }); o.box(W / 2 + 3, W - 6, 2, 18, 50, 96, mat.pp, { r: .07 });
+      o.box(12, W / 2 - 6, 16, 28, 52, 88, ging, { r: .07 }); o.box(W / 2 + 6, W - 12, 16, 28, 52, 88, ging, { r: .07 });
+      o.box(W / 2 - 24, W / 2 + 24, 27, 37, 53, 80, berry, { r: .06 }); }
+    B(-606, -486, 146, 188, 0, 44, uph, { r: .1 }); // ławka w nogach łóżka
+    { B(-468, -430, 354, Y1 - 2, 12, 60, wht); for (const [a, b] of [[-466, 356], [-432, 356], [-466, 389], [-432, 389]]) cyl(a, b, 0, 12, 1.6, wht, 12, 1.1);
+      B(-467, -431, 353.4, 354, 40, 57, wht); knob(-449, 352.8, 48.5); B(-466, -432, 357, 389, 24, 25.5, wht); // półka
+      sph(-449, 374, 72, 11, mat.white, 1.15); cyl(-449, 374, 83, 88, 1.4, mat.brass); cyl(-449, 374, 88, 110, 11, mat.shade, 32, 16);
+      const l = new THREE.PointLight('#ffd7a0', .5, 3, 2); l.position.set(4.49, 1, 3.74); CUR.add(l); vaseFlowers(-464, 380, 60, .32); }
+    { // obrazki: muszla, żaglówka, latarnia, mewa
+      const art = k => cv(330, 230, (g, w, h) => { g.fillStyle = '#f6efe2'; g.fillRect(0, 0, w, h);
+        const sky = () => { const s = g.createLinearGradient(0, 0, 0, h * .62); s.addColorStop(0, '#bcd7e6'); s.addColorStop(1, '#eef3ef'); g.fillStyle = s; g.fillRect(0, 0, w, h * .62);
+          g.fillStyle = 'rgba(255,255,255,.85)'; for (let i = 0; i < 4; i++) { const x = 30 + rnd() * (w - 60), y = 20 + rnd() * 50; for (let j = 0; j < 4; j++) { g.beginPath(); g.arc(x + j * 14, y + (j % 2) * 4, 12, 0, 7); g.fill(); } } };
+        const sea = () => { const s = g.createLinearGradient(0, h * .6, 0, h); s.addColorStop(0, '#7fa7bd'); s.addColorStop(1, '#aac7c9'); g.fillStyle = s; g.fillRect(0, h * .6, w, h * .4);
+          g.strokeStyle = 'rgba(255,255,255,.5)'; for (let i = 0; i < 18; i++) { const x = rnd() * w, y = h * (.64 + rnd() * .3); g.beginPath(); g.moveTo(x, y); g.lineTo(x + 14, y); g.stroke(); } };
+        if (k === 0) { g.fillStyle = '#efe4d0'; g.fillRect(0, 0, w, h); g.save(); g.translate(w * .42, h * .78);
+          for (let i = 0; i < 11; i++) { const a = -Math.PI * .92 + i * Math.PI * .84 / 10; g.fillStyle = i % 2 ? '#e8b49a' : '#f2c9b0'; g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, 95, a, a + Math.PI * .085); g.fill(); g.strokeStyle = '#b97f66'; g.stroke(); }
+          g.restore(); g.fillStyle = '#d9a98a'; g.beginPath(); g.ellipse(w * .78, h * .72, 34, 16, -.5, 0, 7); g.fill(); g.fillStyle = '#86a17a'; for (let i = 0; i < 6; i++) g.fillRect(w * .1 + i * 8, h * .35 + rnd() * 30, 3, 60); }
+        else if (k === 1) { sky(); sea(); g.fillStyle = '#7b4a34'; g.beginPath(); g.moveTo(w * .36, h * .62); g.lineTo(w * .66, h * .62); g.lineTo(w * .61, h * .69); g.lineTo(w * .4, h * .69); g.fill();
+          g.fillStyle = '#fbf8f1'; g.beginPath(); g.moveTo(w * .5, h * .14); g.lineTo(w * .5, h * .6); g.lineTo(w * .36, h * .6); g.fill(); g.beginPath(); g.moveTo(w * .52, h * .2); g.lineTo(w * .52, h * .6); g.lineTo(w * .64, h * .6); g.fill(); g.fillStyle = '#c0453b'; g.fillRect(w * .5, h * .1, 12, 6); }
+        else if (k === 2) { sky(); sea(); g.fillStyle = '#e6d3a8'; g.beginPath(); g.moveTo(0, h * .7); g.quadraticCurveTo(w * .4, h * .5, w * .7, h * .66); g.lineTo(w * .7, h); g.lineTo(0, h); g.fill();
+          g.fillStyle = '#fbf8f1'; g.beginPath(); g.moveTo(w * .26, h * .6); g.lineTo(w * .3, h * .2); g.lineTo(w * .36, h * .2); g.lineTo(w * .4, h * .6); g.fill(); g.fillStyle = '#b8453d'; g.fillRect(w * .285, h * .34, w * .1, h * .06); g.fillRect(w * .29, h * .13, w * .08, h * .07);
+          g.fillStyle = '#efe7d6'; g.fillRect(w * .44, h * .48, w * .12, h * .1); g.fillStyle = '#9c4038'; g.beginPath(); g.moveTo(w * .43, h * .48); g.lineTo(w * .5, h * .4); g.lineTo(w * .57, h * .48); g.fill(); g.fillStyle = '#7d9a63'; for (let i = 0; i < 9; i++) g.fillRect(w * (.05 + rnd() * .55), h * (.6 + rnd() * .1), 2, 18); }
+        else { sky(); sea(); g.fillStyle = '#8a6b4c'; g.fillRect(w * .44, h * .55, w * .14, h * .45); g.fillStyle = '#fbf8f1'; g.beginPath(); g.ellipse(w * .52, h * .44, 34, 20, -.2, 0, 7); g.fill(); g.beginPath(); g.arc(w * .42, h * .32, 13, 0, 7); g.fill();
+          g.fillStyle = '#9aa3a8'; g.beginPath(); g.ellipse(w * .56, h * .42, 30, 11, -.35, 0, 7); g.fill(); g.fillStyle = '#e6a43a'; g.beginPath(); g.moveTo(w * .38, h * .32); g.lineTo(w * .34, h * .34); g.lineTo(w * .38, h * .35); g.fill(); g.fillStyle = '#222'; g.beginPath(); g.arc(w * .41, h * .31, 2, 0, 7); g.fill(); }
+        noiseFill(g, w, h, 'rgba(0,0,0,0)', .06, 2500, 1); });
+      // 2 × 2 nad środkiem łóżka, cienkie złocone ramy z kremowym passe-partout
+      const fr = M({ color: '#c9a66b', metalness: .45, roughness: .4 }), bc = -546, w = 64, hh = 46, gap = 5;
+      let k = 0; for (const h0 of [192, 141]) for (const xc of [bc - (w + gap) / 2, bc + (w + gap) / 2]) {
+        B(xc - w / 2, xc + w / 2, Y1 - 2.4, Y1, h0, h0 + 1.6, fr); B(xc - w / 2, xc + w / 2, Y1 - 2.4, Y1, h0 + hh - 1.6, h0 + hh, fr);
+        B(xc - w / 2, xc - w / 2 + 1.6, Y1 - 2.4, Y1, h0, h0 + hh, fr); B(xc + w / 2 - 1.6, xc + w / 2, Y1 - 2.4, Y1, h0, h0 + hh, fr);
+        B(xc - w / 2 + 1.6, xc + w / 2 - 1.6, Y1 - 1.2, Y1 - .4, h0 + 1.6, h0 + hh - 1.6, mat.pp);
+        plane(xc, Y1 - 1.3, h0 + hh / 2, w - 14, hh - 12, M({ map: art(k++), roughness: .6 }), Math.PI); } }
+    // --- zabudowa do sufitu na ścianie wsch.: lustro, biblioteczka, witryna z podświetleniem, szafa ---
+    { const o = ORB([X1 - 46, X1 - 1, Y0 + 1, Y1 - 1], 'W'), A = o.A, D = o.D;
+      o.box(0, A, 6, D, 0, 9, mat.black); o.box(0, A, D - .5, D, 9, HC, wht);
+      const doors = (a0, a1, h0, h1, n) => { const w = (a1 - a0) / n; for (let i = 0; i < n; i++) { const b0 = a0 + i * w + .25, b1 = a0 + (i + 1) * w - .25;
+        o.box(b0, b1, 0, 2, h0 + .25, h1 - .25, wht); o.box(b0 + 6, b1 - 6, -.6, 0, h0 + 6, h1 - 6, wht); o.box(b0 + 5, b1 - 5, -.6, 0, h0 + 5, h0 + 6, mat.wall2);
+        const kh = h1 - h0 > 120 ? 105 : h0 > 100 ? h0 + 10 : h1 - 10, [kx, ky] = o.pt(i % 2 ? b0 + 5 : b1 - 5, -1.6); knob(kx, ky, kh); } };
+      const carc = (a0, a1, h0, h1) => o.box(a0, a1, 2, D - .5, h0, h1, wht);
+      const LO = 88, HI = 218, BC = ['#e7a3ad', '#9cc4c8', '#f0d29c', '#b6d0a5', '#f3eee3', '#d78f93', '#93b5d0', '#efc4cb', '#c4d6b3', '#efe1c2', '#b9a6cf', '#f5b98f'].map(c => M({ color: c, roughness: .75 }));
+      const niche = (a0, a1) => { carc(a0, a1, 9, LO); carc(a0, a1, HI, HC); doors(a0, a1, 9, LO, 2); doors(a0, a1, HI, HC, 2);
+        o.box(a0, a1, D - 3, D - .5, LO, HI, oakN); o.box(a0, a1, 2, D - 3, LO, LO + 2, oakN); o.box(a0, a1, 2, D - 3, HI - 2, HI, oakN);
+        o.box(a0, a0 + 2, 2, D - 3, LO, HI, oakN); o.box(a1 - 2, a1, 2, D - 3, LO, HI, oakN); };
+      // lustro (drzwi do sufitu) przy oknie
+      carc(0, 86, 9, HC); o.box(.25, 85.75, 0, 2, 9.25, HC - .25, wht); o.box(5, 81, -.5, 0, 14, HC - 14, M({ color: '#eef2f2', metalness: .12, roughness: .12 }));
+      // biblioteczka (dąb), kolorowe książki
+      niche(86, 190); for (const h of [120, 152, 184]) o.box(88, 188, 3, D - 3, h, h + 2, oakN);
+      for (const h0 of [LO + 2, 122, 154, 186]) { let a = 90; const end = 186; while (a < end - 4) { const lay = rnd() < .12 && a < end - 28;
+          if (lay) { let hh = h0; for (let k = 0; k < 3 + (rnd() * 3 | 0); k++) { const t = 3 + rnd() * 1.5; o.box(a, a + 22 + rnd() * 3, 8, 30, hh, hh + t, pick(BC)); hh += t; } a += 27; continue; }
+          const t = 2.4 + rnd() * 2, hh = 19 + rnd() * 9; if (a + t > end) break; o.box(a, a + t, 7 + rnd() * 3, 31, h0, Math.min(h0 + hh, h0 + 29), pick(BC)); a += t + .2; } }
+      // witryna z podświetleniem LED na kolekcję klocków (zamek, sowa na kufrze, kolorowe kamieniczki)
+      niche(194, 300); for (const h of [133, 175]) o.box(196, 298, 3, D - 3, h, h + 1, mat.glass);
+      for (const h of [133, 175, HI - 2]) o.box(198, 296, 3, 4.5, h - 1.2, h, mat.glow);
+      for (const a of [215, 247, 279]) { const [lx, ly] = o.pt(a, 10); cyl(lx, ly, HI - 2.6, HI - 2, 1.6, mat.glow, 12); }
+      { const l = new THREE.PointLight('#ffdcae', .7, 1.8, 2); const [lx, ly] = o.pt(247, 18); l.position.set(-lx / 100, 1.95, ly / 100); CUR.add(l);
+        const l2 = new THREE.PointLight('#ffdcae', .5, 1.4, 2); l2.position.set(-lx / 100, 1.55, ly / 100); CUR.add(l2); }
+      { const C = c => M({ color: c, roughness: .45 }), [bx, by] = o.pt(247, 22); // bx – środek głębokości, by – środek szerokości witryny
+        const stone = C('#c9bb98'), roof = C('#3f4b5e'), grass = C('#5f8a4a');
+        B(bx - 15, bx + 15, by - 44, by + 44, LO + 2, LO + 3.2, grass);
+        B(bx - 10, bx + 6, by - 36, by - 8, LO + 3, LO + 22, stone); B(bx - 12, bx + 8, by - 4, by + 34, LO + 3, LO + 26, stone); B(bx - 11, bx + 7, by - 3, by + 33, LO + 26, LO + 30, roof);
+        for (const [dy, r, h1] of [[-38, 4.5, 38], [-6, 3.6, 44], [38, 4, 34], [18, 3, 40]]) { cyl(bx - 2, by + dy, LO + 3, LO + h1, r, stone, 16); cyl(bx - 2, by + dy, LO + h1, LO + h1 + r * 2.6, .05, roof, 16, r * 1.2); }
+        const wl = M({ color: '#ffe7a6', emissive: '#ffcf6e', emissiveIntensity: .8 }); for (let i = 0; i < 7; i++) B(bx - 12.4, bx - 12, by - 30 + i * 9, by - 27 + i * 9, LO + 12, LO + 16, wl);
+        // sowa na kufrze z książkami
+        B(bx - 12, bx + 12, by - 34, by + 34, 134, 143, C('#7a2f2f')); B(bx - 11, bx + 11, by - 26, by + 8, 143, 148, C('#2d2a2a')); B(bx - 10, bx + 10, by - 24, by + 6, 148, 151.5, C('#b23b3b'));
+        const owl = C('#f7f5f0'); sph(bx, by - 10, 162, 8.5, owl, 1.25); sph(bx - 1, by - 10, 174, 7, owl); for (const s of [-1, 1]) { sph(bx - 6, by - 10 + s * 3, 175, 1.5, C('#e2a632')); sph(bx - 7.1, by - 10 + s * 3, 175, .7, mat.black); sph(bx + 1, by - 10 + s * 7.5, 161, 5, owl, 1.6); }
+        sph(bx - 7, by - 10, 172, .9, C('#3a3a3a')); for (let i = 0; i < 10; i++) sph(bx - 7.5 + rnd() * 2, by - 16 + rnd() * 12, 155 + rnd() * 14, .6, C('#3a3a3a'));
+        cyl(bx, by + 20, 143, 156, 2.2, C('#f4efe2'), 12); cyl(bx, by + 20, 156, 158, .5, mat.glow, 8); sph(bx + 2, by + 28, 147, 3, C('#c0392b'));
+        // kamieniczki
+        for (const [i, col] of ['#8b6bb5', '#4f9160', '#d9692c'].entries()) { const y0 = by - 45 + i * 30.5, y1 = y0 + 29, hh = 26 + (i % 2) * 4;
+          B(bx - 10, bx + 10, y0, y1, 176, 176 + hh, C(col)); B(bx - 11, bx + 11, y0 + 1, y1 - 1, 176 + hh, 180 + hh, C('#4a4650')); B(bx - 4, bx + 1, y0 + 4, y0 + 8, 180 + hh, 186 + hh, C('#6b4a3c'));
+          for (const z of [182, 191, 200]) for (const dy of [5, 17]) B(bx - 10.4, bx - 10, y0 + dy, y0 + dy + 5, z, z + 5, wl); } }
+      // szafa do sufitu przy drzwiach
+      carc(304, A, 9, HC); doors(304, A, 9, HC, 2); }
+    // --- przy oknie płd.: biurko z szufladami, regał-kratownica na boazerii, krzesło ---
+    { const x0 = -630, x1 = -480, d0 = Y0 + 1;
+      const bb = B(x0, x1, d0, d0 + 1.2, 75, 250, bead); uvScale(bb, 1.4);
+      const o = ORB([x0 + 2, x1 - 2, d0 + 1, d0 + 57], 'N'), A = o.A;
+      o.box(0, A, 0, o.D, 72, 75.5, wht, { r: .005 }); for (const [a0, a1] of [[0, 42], [A - 42, A]]) { o.box(a0, a1, 1, o.D - 1, 14, 72, wht);
+        for (const [h0, h1] of [[15, 34], [35, 53], [54, 71]]) { o.box(a0 + .6, a1 - .6, -.6, 1, h0, h1, wht); const [kx, ky] = o.pt((a0 + a1) / 2, -1.6); knob(kx, ky, (h0 + h1) / 2); }
+        for (const a of [a0 + 4, a1 - 4]) for (const d of [4, o.D - 4]) { const [lx, ly] = o.pt(a, d); cyl(lx, ly, 0, 14, 2.2, wht, 16, 1.4); } }
+      o.box(43, A - 43, -.6, 1, 63, 71.5, wht); { const [kx, ky] = o.pt(A / 2, -1.6); knob(kx, ky, 67); }
+      { const [lx, ly] = o.pt(A - 30, o.D - 16); cyl(lx, ly, 75.5, 77, 6, mat.brass, 24); cyl(lx, ly, 77, 108, .8, mat.brass, 10); const d = sph(lx, ly, 108, 12, mat.brass, .55); d.material = M({ color: '#c9a050', metalness: 1, roughness: .3, side: THREE.DoubleSide });
+        const l = new THREE.PointLight('#ffd7a0', .45, 2.5, 2); l.position.set(-lx / 100, 1.02, ly / 100); CUR.add(l); }
+      { const [vx, vy] = o.pt(24, o.D - 18); vaseFlowers(vx, vy, 75.5, .42); const [px, py] = o.pt(A - 52, o.D - 12); cyl(px, py, 75.5, 85, 3, mat.brass, 16); for (let i = 0; i < 4; i++) rodBetween([px + i - 1.5, py, 84], [px + i - 2, py + 1, 93], .35, M({ color: pick(['#e6a43a', '#8fb4cf', '#d97a8a']) }));
+        const [bx, by] = o.pt(A / 2 + 20, o.D - 10); for (const [i, c] of ['#a9c2a3', '#f1ead9', '#cfe0c6', '#a9c2a3'].entries()) B(bx + i * 3.3, bx + i * 3.3 + 3, by - 10, by + 10, 75.5, 99 - i, M({ color: c, roughness: .8 })); }
+      // regał: kratownica 4 × 3 do sufitu
+      const sh0 = 112, sh1 = 250, D = 31, nC = 4, rows = [112, 158, 204, 250];
+      B(x0, x1, d0, d0 + D, sh1, HC, wht); B(x0 - 1, x1 + 1, d0, d0 + D + 2, sh1 - 2, sh1 + 4, wht);
+      for (const h of rows) B(x0, x1, d0, d0 + D, h - 1.2, h + 1.2, wht);
+      for (let i = 0; i <= nC; i++) { const x = x0 + i * (x1 - x0) / nC; B(x - 1.2, x + 1.2, d0, d0 + D, sh0, sh1, wht); }
+      const terr = M({ color: '#c99a6b', roughness: .7 }), cream = M({ color: '#f1ece1', roughness: .5 }), sageB = M({ color: '#a9c2a3', roughness: .8 });
+      for (let r = 0; r < 3; r++) for (let c = 0; c < nC; c++) { const cx = x0 + (c + .5) * (x1 - x0) / nC, cy = d0 + 15, h = rows[r] + 1.2, t = (r * 5 + c * 3) % 4;
+        if (t === 0) { sph(cx, cy, h + 9, 8, (r + c) % 2 ? terr : cream, 1.25); cyl(cx, cy, h + 17, h + 22, 3, (r + c) % 2 ? terr : cream, 16); }
+        else if (t === 1) { for (let k = 0; k < 4; k++) B(cx - 14 + k * 3.4, cx - 11 + k * 3.4, cy - 9, cy + 9, h, h + 20 + (k % 2) * 3, k % 2 ? cream : sageB); }
+        else if (t === 2) { for (let k = 0; k < 3; k++) B(cx - 12, cx + 12, cy - 9, cy + 9, h + k * 3.2, h + k * 3.2 + 3, k === 1 ? sageB : cream); sph(cx, cy, h + 14, 4.5, terr); }
+        else { sph(cx, cy, h + 6, 7, cream, .7); cyl(cx, cy, h + 6, h + 10, 6.5, cream, 20, 7); } }
+      // krzesło tapicerowane
+      { const g = new THREE.Group(), prev = CUR; CUR = g;
+        for (const [a, b] of [[-21, -20], [21, -20], [-21, 20], [21, 20]]) cyl(a, b, 0, 45, 1.6, mat.oak, 10, 1.2);
+        B(-23, 23, -23, 23, 42, 50, uph, { r: .05 }); B(-22, 22, 17, 25, 48, 96, uph, { r: .08 });
+        CUR = prev; g.position.set(-(x0 + x1) / 200, 0, (d0 + 92) / 100); CUR.add(g); g.traverse(m => { if (m.isMesh) m.castShadow = m.receiveShadow = true; }); } }
+    // --- fotel z poduszką i stolik plecionkowy ---
+    { const g = new THREE.Group(), prev = CUR; CUR = g; const ch = M({ map: T.linen, color: '#efe7da', roughness: 1 });
+      // fotel w pokrowcu z falbaną do podłogi, zaokrąglone podłokietniki, luźne poduchy
+      B(-38.5, 38.5, -37.5, 35.5, 0, 21, ch, { r: .01 }); B(-37, 37, -36, 34, 20, 42, ch, { r: .03 });
+      for (const s of [-1, 1]) { B(s * 26, s * 37, -36, 32, 40, 60, ch, { r: .03 }); rodBetween([s * 31.5, -36, 60], [s * 31.5, 32, 60], 5.6, ch); sph(s * 31.5, -36, 60, 5.6, ch); }
+      B(-37, 37, 22, 35, 40, 86, ch, { r: .06 }); rodBetween([-37, 28.5, 86], [37, 28.5, 86], 6.5, ch); sph(-37, 28.5, 86, 6.5, ch); sph(37, 28.5, 86, 6.5, ch);
+      B(-26, 26, -38, 22, 40, 54, ch, { r: .06 }); B(-26, 26, 10, 23, 52, 86, ch, { r: .08 }); B(-15, 15, 4, 12, 54, 79, sage, { r: .06 });
+      CUR = prev; g.position.set(2.66, 0, .62); g.rotation.y = Math.PI + .45; CUR.add(g); g.traverse(m => { if (m.isMesh) m.castShadow = m.receiveShadow = true; }); }
+    cyl(-320, 30, 0, 52, 16, mat.cane, 32, 14); cyl(-320, 30, 52, 54, 17, mat.oak, 32); vaseFlowers(-320, 30, 54, .4);
+    // --- zasłony lniane na drążkach i rolety rzymskie (okno zach. i płd.) ---
+    { const dr = (x0, x1, y0, y1) => { const alongY = Math.abs(y1 - y0) > Math.abs(x1 - x0), L = alongY ? y1 - y0 : x1 - x0, gg = new THREE.PlaneGeometry(L / 100, 2.5, 40, 1), p = gg.attributes.position;
+        for (let i = 0; i < p.count; i++) p.setZ(i, Math.sin(p.getX(i) * 70) * .025); const c = new THREE.Mesh(gg, drape); if (alongY) c.rotation.y = Math.PI / 2;
+        c.position.set(-(x0 + x1) / 200, 1.27, (y0 + y1) / 200); c.castShadow = c.receiveShadow = true; CUR.add(c); };
+      const roman = (x0, x1, y0, y1) => { B(x0, x1, y0, y1, 200, 240, shadeF); for (const h of [204, 216, 228]) B(x0 - .4, x1 + .4, y0 - .4, y1 + .4, h, h + 1.2, shadeF); };
+      dr(X0 + 4, X0 + 4, 54, 90); dr(X0 + 4, X0 + 4, 264, 300); rodBetween([X0 + 5, 48, 254], [X0 + 5, 306, 254], 1.1, mat.brass); roman(X0, X0 + 3, 87, 267);
+      dr(-480, -444, Y0 + 5, Y0 + 5); dr(-343, -307, Y0 + 5, Y0 + 5); rodBetween([-486, Y0 + 6, 254], [-301, Y0 + 6, 254], 1.1, mat.brass); roman(-446, -341, Y0 - 1, Y0 + 2); }
+    // dywan w drobne kwiaty
+    { const r = B(-600, -250, 40, 318, 0, 1, M({ map: T.kidRug, roughness: 1 }), { cast: false }); }
+    // lampa wisząca: plisowany bęben o falistym obrysie, mosiężny pręt
+    { window.__KIDPEND = hc => { const g = new THREE.Group(); g.name = 'CEIL'; g.position.y = HU0 / 100; const prev = CUR; CUR.add(g); CUR = g; const HC = hc - HU0, cx = -407.7, cy = 200.8, h1 = HC - 46, h0 = h1 - 30;
+      const sh = M({ map: T.linen, color: '#f6eee0', emissive: '#ffd9a6', emissiveIntensity: .55, roughness: 1, side: THREE.DoubleSide });
+      for (let k = 0; k < 14; k++) { const a = k * Math.PI * 2 / 14, c = cyl(cx + Math.cos(a) * 26, cy + Math.sin(a) * 26, h0, h1, 6.4, sh, 20); c.castShadow = false; }
+      cyl(cx, cy, h0 + 1, h1 - 1, 26, mat.glow, 28); cyl(cx, cy, h1 - .6, h1, 31, sh, 40); cyl(cx, cy, h1, HC - 1, .8, mat.brass, 10); cyl(cx, cy, HC - 2, HC, 7, mat.brass, 24);
+      const l = new THREE.PointLight('#ffdfb2', 1.1, 6, 2); l.position.set(-cx / 100, (h0 - 4) / 100, cy / 100); CUR.add(l); CUR = prev; }; }
+  }
   // ===== ŁAZIENKA (płd.) – wanna w zabudowie, umywalka, prysznic, WC =====
   { const x0 = -144, x1 = -64, y0 = 2, y1 = 182, w = 8;
     for (const [a, b, c, d] of [[x0, x1, y0, y0 + w], [x0, x1, y1 - w, y1], [x0, x0 + w, y0, y1], [x1 - w, x1, y0, y1]]) { const m = B(a, b, c, d, 0, 57, mat.marble); uvScale(m, 1.5); }
@@ -3177,7 +3335,8 @@ function zoneFixtures() {
   // głośnik sufitowy (Ø25, maskownica w kolorze sufitu)
   place(FIX.spk, ([fl, x, y]) => { const h = ceilAt(fl, x, y); cyl(x, y, h - .7, h, 13.5, gm.ring, 48); const gr = cyl(x, y, h - 1, h - .7, 12.2, gm.grill, 48); gr.rotation.y = .3; });
   // żyrandol w pokojach: mosiężna obręcz z 6 świecami i lnianymi abażurkami
-  place(FIX.chand, ([fl, x, y]) => { const h = ceilAt(fl, x, y), hr = h - 62;
+  place(FIX.chand, ([fl, x, y]) => { if (fl === 'u' && x === -407.7) { window.__KIDPEND && window.__KIDPEND(ceilAt(fl, x, y)); return; } // Sypialnia 1: w tym wypuście lampa-bęben z aranżacji
+    const h = ceilAt(fl, x, y), hr = h - 62;
     cyl(x, y, h - 2.5, h, 8, mat.brass, 32); cyl(x, y, hr + 6, h - 2.5, .7, mat.brass, 12); sph(x, y, hr + 4, 4.5, mat.brass);
     const t = new THREE.Mesh(new THREE.TorusGeometry(.32, .009, 10, 64), mat.brass); t.rotation.x = Math.PI / 2; t.position.set(-x / 100, hr / 100, y / 100); CUR.add(t);
     for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3 + Math.PI / 6, px = x + Math.cos(a) * 32, py = y + Math.sin(a) * 32;
@@ -3395,7 +3554,7 @@ if (INTER) {
     ogrod: [P3(2100, 250, 380), P3(300, 650, 330)], dzialka: [P3(7600, 600, 3300), P3(1800, 600, 0)], trawnik: [P3(3000, 350, 170), P3(600, 650, 300)], podjazd: [P3(-1700, -700, 260), P3(-700, 600, 100)], front: [P3(-1720, 560, 250), P3(-600, 560, 320)], bok: [P3(-1150, -450, 380), P3(-1080, 1150, 160)], podschodami: [P3(150, 700, 140), P3(-100, 800, 90)], salon: [P3(330, 520, 160), P3(316, 150, 150)], wneka: [P3(515, 120, 140), P3(60, 230, 140)],
     dom: [P3(-60, 120, 1900), P3(-60, 660, 0)], parter: [P3(-60, 160, 2000), P3(-60, 660, 0)], gora: [P3(-60, 160, 2100), P3(-60, 660, 330)],
     p_hol: [P3(480, 500, 490), P3(-400, 520, 460)], p_schody: [P3(-60, 590, 490), P3(-190, 980, 400)], p_sypg: [P3(515, 868, 490), P3(220, 640, 400)], p_lazg: [P3(205, 1040, 485), P3(470, 1190, 400)],
-    p_gard: [P3(85, 1150, 485), P3(-230, 1235, 405)], p_syp1: [P3(-600, 290, 485), P3(-230, 170, 400)], p_lazs: [P3(-110, 370, 490), P3(60, 30, 430)], p_syp2: [P3(-400, 730, 490), P3(-450, 1250, 400)], p_pral: [P3(-470, 560, 490), P3(-640, 420, 440)] } : HOUSE_MODE ? {
+    p_gard: [P3(85, 1150, 485), P3(-230, 1235, 405)], p_syp1: [P3(-395, 25, 480), P3(-420, 393, 435)], p_syp1b: [P3(-405, 345, 480), P3(-405, 0, 430)], p_lazs: [P3(-110, 370, 490), P3(60, 30, 430)], p_syp2: [P3(-400, 730, 490), P3(-450, 1250, 400)], p_pral: [P3(-470, 560, 490), P3(-640, 420, 440)] } : HOUSE_MODE ? {
     dom: [P3(900, -1100, 1700), P3(-450, 800, 0)], salon: [P3(330, 520, 160), P3(316, 150, 150)], wneka: [P3(515, 120, 140), P3(60, 230, 140)],
     kuchnia: [P3(300, 720, 165), P3(270, 1150, 120)], hol: [P3(-60, 520, 160), P3(-400, 525, 140)], garderoba: [P3(-580, 750, 165), P3(-480, 1040, 120)],
     wc: [P3(-60, 340, 160), P3(-200, 335, 120)], kotlownia: [P3(-400, 1500, 165), P3(-520, 1620, 110)], schody: [P3(-90, 470, 160), P3(-90, 800, 200)] }
